@@ -1,0 +1,90 @@
+/* Loading.css */
+@import url("https://fonts.googleapis.com/css2?family=Michroma&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Michroma", sans-serif;
+  overflow: hidden;
+  background-color: black;
+}
+
+/* Loader Container */
+.loading-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100%;
+  background: url("Images/Try koni b.png") no-repeat center center / cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+/* SVG animation */
+#techno-logo {
+  width: 500px;       /* make it bigger */
+  height: auto;       /* scales proportionally */
+  stroke: #ffffff;    /* stroke color */
+  fill-opacity: 0;    /* no fill */
+  stroke-width: 3px;  /* line width */
+  stroke-dasharray: 4500; /* for drawing animation */
+  animation: draw 3s ease forwards; /* animation */
+  display: block;
+  margin: 0 auto;
+}
+
+/* Drawing effect */
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 4500;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Logo text container */
+/* Logo text container */
+.name-container {
+  margin-top: -30px;       /* no extra space */
+  text-align: center;
+  overflow: visible;   /* make sure text isn't clipped */
+}
+
+/* Logo name */
+.logo-name {
+  color: #ffffff;
+  font-size: 40px;        /* adjust as needed */
+  letter-spacing: 8px;    /* adjust as needed */
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeInUp 2s ease forwards 3s; /* after SVG draw */
+  display: block;
+  line-height: 1;         /* removes extra vertical spacing */
+}
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Fade-out animation */
+.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,830 @@
+.container{
+  position: relative;
+  z-index: 1;
+}
+
+body, html {
+  margin: 0;
+}
+  
+
+
+/*========== GLOBAL FULL-PAGE CIRCUIT BACKGROUND ========== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: 
+    linear-gradient(180deg, #f8fbff 0%, #ffffffee 100%), /* base gradient */
+    url("Images/light-blue-circute-white.png");       /* faint circuit pattern */
+  background-repeat: repeat;
+  background-size: contain;
+  background-attachment: fixed; /* ✅ stays still on scroll */
+  background-position: center top;
+  background-blend-mode: lighten;
+}
+/* ========== SECTION BACKGROUND TRANSPARENCY ========== */
+.super-container,
+.main-container,
+.footer {
+  background: rgba(255, 255, 255, 0.85); /* allows background to show through */
+  backdrop-filter: blur(1px);
+}
+
+/* Remove solid color overrides that hide pattern */
+.main-container {
+  background: transparent !important;
+}
+
+.super-container {
+  background: transparent !important;
+}
+
+
+/* ---------------------------------------HEADER -------------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Layout */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 70px;
+
+  /* Style */
+  background: url("Images/Try koni b.png") no-repeat center center / cover;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Layering & Animation */
+  z-index: 1000;
+  transition: transform 0.4s ease, background 0.3s ease-in-out;
+
+}
+
+.header.hide {
+  transform: translateY(-100%);
+}
+
+.header.show {
+  transform: translateY(0);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -40px;
+  
+}
+
+.logo p{
+  color: white;
+  font-size: 1.6rem;
+  margin-top: 10px;
+  font-family: "Montserrat", sans-serif; /* Professional font */
+  font-weight:700;
+  letter-spacing: 1.8px;
+  margin-top: 10px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+}
+
+.navbar{
+  color:white;
+  font-size: larger;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin-right: -20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.navbar a:hover {
+ background: white;
+  color: #0077b6;
+  transform: scale(1.08);
+
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/*----------------------------------------- Main -------------------------------------------------------------*/
+
+
+
+/* ======== 1. MERCH BANNER SECTION ======== */
+.merch-banner {
+  position: relative;
+  background-image: url('Images/Group photo merch.JPG');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 5%;
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  min-height: 400px;
+  color: #fff;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+}
+
+/* Blue sides ONLY */
+.merch-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  /* BLUE SIDE SHADING */
+  background: linear-gradient(
+    to right,
+    rgba(0, 69, 160, 0.911) 0%,    /* left strong blue */
+    rgba(0, 69, 160, 0.075) 30%,      /* fade to clear */
+    rgba(0, 69, 160, 0.075) 70%,      /* center 100% clear */
+    rgb(0, 69, 160) 100%   /* right strong blue */
+  );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Make content appear above overlay */
+.merch-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-content {
+  max-width: 45%;
+}
+
+.banner-content h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.banner-content p {
+  font-size: 1.15rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* New blueish button design */
+.shop-button {
+  display: inline-block;
+  background: linear-gradient(90deg, #0066cc, #00ccff); /* deep blue → cyan */
+  color: white;
+  padding: 14px 28px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.shop-button:hover {
+  background: linear-gradient(90deg, #00ccff, #0066cc); /* hover gradient shift */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .merch-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 80px 5%;
+    min-height: 350px;
+  }
+
+  .banner-content {
+    max-width: 100%;
+  }
+  
+  .banner-content h2 {
+    font-size: 2.4rem;
+  }
+
+  .banner-content p {
+    font-size: 1rem;
+  }
+}
+
+/* ======== 2. FEATURED PRODUCTS SECTION ======== */
+.product-container {
+    max-width: 1200px;
+    margin: 50px auto; /* Adds space above/below */
+    padding: 0 20px;
+}
+
+.section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Style for the star icon */
+.section-title .fa-star {
+    color: #0056b3; /* Blue star */
+    font-size: 0.8em;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    /* Create 4 columns */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px; /* Space between cards */
+}
+
+/* Product Card */
+.product-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    background-color: #f4f4f4; /* Light gray bg for image */
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0;
+}
+
+.product-card .product-price {
+    font-size: 1rem;
+    color: #555;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+
+.product-image-box {
+    width: 100%;
+    height: 240px;          /* fixed height for all product images */
+    overflow: hidden;       /* hides anything outside the box */
+    border-radius: 8px;     /* match card corners */
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;    /* space between image and text */
+}
+
+.product-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* fills the box without distortion */
+    display: block;
+}
+
+.add-to-cart-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #0056b3;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+
+.add-to-cart-btn:hover {
+    background-color: #004a99;
+}
+
+
+/* ======== 3. RESPONSIVENESS ======== */
+/* This makes the grid stack on smaller screens */
+
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    }
+    .banner-content {
+        max-width: 60%;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 column */
+    }
+    
+    .merch-banner {
+        text-align: center;
+    }
+    .banner-content {
+        max-width: 100%;
+    }
+
+    .banner-content h2 {
+        font-size: 2rem;
+    }
+}
+
+
+.merch-banner {
+    position: relative;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Improved card hover + clean border */
+.product-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* ------------------ Search & Filter Bar ------------------ */
+.search-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto 20px;
+    padding: 15px 20px;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.85); /* semi-transparent */
+    backdrop-filter: blur(5px);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.search-filter-bar input,
+.search-filter-bar select {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.search-filter-bar input:focus,
+.search-filter-bar select:focus {
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 8px rgba(0,86,179,0.3);
+}
+
+.search-filter-bar input {
+    flex: 1 1 250px; /* input grows to fill space */
+    min-width: 200px;
+}
+
+.search-filter-bar select {
+    flex: 0 1 150px;
+    min-width: 120px;
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .search-filter-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-filter-bar input,
+    .search-filter-bar select {
+        width: 100%;
+    }
+}
+
+
+
+/*------------------------------------------------------------------------------Footer--------------------------------------------------------------------*/
+.footer {
+  position: relative;
+  width: 100%;
+  color: white;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(60px); /* Start slightly lower */
+  backdrop-filter: blur(8px); /* Glass effect */
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+/* Smooth fade and slide animation */
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Triggered when footer becomes visible via JavaScript */
+.footer.animate {
+  animation: footerFadeUp 1s ease-out forwards;
+}
+
+/* background image setup */
+.footer-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* blue overlay on top of background */
+.footer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #064c9b 0%, #023a58 100%);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* content layout */
+.footer-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 20px 20px;
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* logo + text area */
+.footer-logo-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: auto;
+}
+
+.footer-texts {
+  text-align: left;
+}
+
+.university-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.footer-separator {
+  width: 40px;
+  border-top: 2px solid white;
+  margin: 20px auto;
+}
+
+.connect-text {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #90e0ef;
+}
+
+.footer-links {
+  margin-top: 20px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+
+
+
+
+
+
+/* ------------------------------------------------------------ CART ------------------------------------------------------------ */
+
+
+
+
+
+
+.floating-cart-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #0056b3;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    z-index: 2000;
+    transition: transform 0.2s;
+}
+
+.floating-cart-btn:hover {
+    transform: scale(1.08);
+}
+
+/* ------------------ Cart Panel ------------------ */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -350px; /* hidden by default */
+    width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: -3px 0 10px rgba(0,0,0,0.15);
+    padding: 20px;
+    transition: right 0.3s ease-in-out;
+    z-index: 3000;
+    overflow-y: auto; /* scroll if content overflows */
+}
+
+
+.cart-panel.open {
+    right: 0; /* slides in */
+}
+
+/* ------------------ Cart Overlay ------------------ */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    z-index: 2500;
+}
+
+.cart-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.cart-item .remove-btn {
+  background: none;
+  border: none;
+  color: #ff0000;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Cart Modal Styles */
+.cart-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 4000;
+}
+
+.cart-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 4500;
+  font-family: 'Inter', sans-serif;
+}
+
+.cart-modal h3 {
+  margin-bottom: 10px;
+}
+
+.cart-modal label {
+  display: block;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.cart-modal input {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#modal-cancel {
+  background: #ccc;
+  color: #000;
+}
+
+#modal-add {
+  background: #0056b3;
+  color: #fff;
+}
+
+/* Highlight input when required field is empty */
+.input-error {
+    border: 2px solid #ff4d4d;
+    background-color: #ffe6e6;
+}
+
+
+
+/* Polo */
+#size-chart-img {
+  max-width: 100%;
+  cursor: pointer; /* Shows the hand cursor */
+  transition: transform 0.2s ease;
+}
+
+#size-chart-img:hover {
+  transform: scale(1.05); /* Slight zoom on hover to hint it's clickable */
+  opacity: 0.9;           /* Optional: slight dim for effect */
+}
+
+/* Modal size image container */
+#modal-size-image {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Size chart image (clickable) */
+#size-chart-img {
+  max-width: 100%;
+  cursor: pointer;   /* Shows hand cursor */
+   box-shadow: 0 8px 10px rgba(0, 0, 1, 0.452);
+  transition: transform 0.2s ease;
+}
+
+#size-chart-img:hover {
+  transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Lightbox overlay */
+#lightbox-overlay {
+  display: none;          /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.705);
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+  pointer-events: none;   /* disable clicks when hidden */
+}
+
+#lightbox-overlay.active {
+  display: flex;          /* show overlay */
+  pointer-events: auto;   /* enable clicks when active */
+}
+
+/* Fixed-size lightbox image */
+#lightbox-img {
+   width: 80%;
+  max-width: 1200px;
+  height: auto;
+  object-fit: cover; /* fill the container without stretching */
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgb(0, 0, 0);
+  transition: transform 0.3s ease;
+}

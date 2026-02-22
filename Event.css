@@ -1,0 +1,718 @@
+.container{
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/*========== GLOBAL FULL-PAGE CIRCUIT BACKGROUND ========== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: 
+    linear-gradient(180deg, #f8fbff 0%, #ffffffee 100%), /* base gradient */
+    url("Images/light-blue-circute-white.png");       /* faint circuit pattern */
+  background-repeat: repeat;
+  background-size: contain;
+  background-attachment: fixed; /* ✅ stays still on scroll */
+  background-position: center top;
+  background-blend-mode: lighten;
+}
+/* ========== SECTION BACKGROUND TRANSPARENCY ========== */
+.super-container,
+.main-container,
+.footer {
+  background: rgba(255, 255, 255, 0.85); /* allows background to show through */
+  backdrop-filter: blur(1px);
+}
+
+/* Remove solid color overrides that hide pattern */
+.main-container {
+  background: transparent !important;
+}
+
+.super-container {
+  background: transparent !important;
+}
+
+/* ---------------------------------------HEADER -------------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Layout */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 70px;
+
+  /* Style */
+  background: url("Images/Try koni b.png") no-repeat center center / cover;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Layering & Animation */
+  z-index: 1000;
+  transition: transform 0.4s ease, background 0.3s ease-in-out;
+
+}
+
+.header.hide {
+  transform: translateY(-100%);
+}
+
+.header.show {
+  transform: translateY(0);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -40px;
+  
+}
+
+.logo p{
+  color: white;
+  font-size: 1.6rem;
+  margin-top: 10px;
+  font-family: "Montserrat", sans-serif; /* Professional font */
+  font-weight:700;
+  letter-spacing: 1.8px;
+  margin-top: 10px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+}
+
+.navbar{
+  color:white;
+  font-size: larger;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin-right: -20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.navbar a:hover {
+ background: white;
+  color: #0077b6;
+  transform: scale(1.08);
+
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*---------------------------------------------------------- MAIN ------------------------------------------------------------*/
+
+body {
+  background:white;
+  color: #ffffff;
+  padding: 5px;
+  padding-top: 80px;
+}
+
+.events-header {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 120px;
+}
+
+.events-header h1 {
+  font-size: 2.5rem;
+  color: #023e8a;
+}
+
+.events-header p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.events-swiper {
+  width: 100%;
+  padding: 0px 0; /* Top and bottom space */
+  background: white;
+}
+
+
+.swiper {
+  width: 100%;
+  height: 450px;
+}
+
+.swiper-slide {
+  position: relative;
+  background: #000;
+  width: 320px;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%); /* darken image for better text visibility */
+  transition: filter 0.3s ease;
+}
+
+.swiper-slide:hover img {
+  filter: brightness(85%);
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  text-align: left;
+}
+
+.slide-caption h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.slide-caption p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Event Cards */
+.event-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 50px 100px;
+}
+
+.card {
+  background: white;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h3 {
+  color: #03045e;
+  margin-bottom: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.card-btn {
+  margin-top: auto;
+  padding: 10px 20px;
+  background-color: #0077b6;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-btn:hover {
+  background-color: #00b4d8;
+  transform: translateY(-2px);
+}
+
+/* ========== EVENT CARD ANIMATIONS ========== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optionally add hover animation for cards */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/*----------------------------------------------------------Main Body------------------------------------------------------*/
+
+body {
+  background:white;
+  color: #ffffff;
+  padding: 0;
+}
+
+/* ========================= */
+/* 🔹 EVENTS PAGE */
+/* ========================= */
+.events-header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.events-header h1 {
+  font-size: 2.5rem;
+  color: #023e8a;
+}
+
+.events-header p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.events-swiper {
+  width: 100%;
+  padding: 50px 0; /* Top and bottom space */
+  background: white;
+}
+
+
+.swiper {
+  margin-top: -0px;
+  width: 100%;
+  height: 450px;
+  padding-top: 25px;
+}
+
+
+
+/* Default slide styling */
+.swiper-slide {
+  position: relative;
+ background: #d9dadd; 
+  width: 320px;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: 
+    transform 0.4s ease, 
+    box-shadow 0.4s ease, 
+    filter 0.3s ease, 
+    border 0.3s ease;
+  transform-origin: center;
+  border: 2px solid transparent; /* invisible until hovered */
+}
+
+/* ✅ Highlight effect on hover */
+.swiper-slide:hover {
+  transform: scale(1.05) translateY(-10px);
+  z-index: 10;
+}
+
+/* ✅ Image brightens + more contrast */
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(65%) contrast(100%);
+  transition: filter 0.3s ease;
+}
+
+.swiper-slide:hover img {
+  filter: brightness(90%) contrast(110%);
+}
+
+/* ✅ Caption remains clear (lifted slightly) */
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  color: white;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.swiper-slide:hover .slide-caption {
+  opacity: 1;
+  transform: translateY(-5px);
+}
+
+.slide-caption h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.slide-caption p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+
+/* Event Cards */
+.event-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 50px 100px;
+}
+
+.card {
+  background: white;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h3 {
+  color: #03045e;
+  margin-bottom: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.card-btn {
+  margin-top: auto;
+  padding: 10px 20px;
+  background-color: #0077b6;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-btn:hover {
+  background-color: #00b4d8;
+  transform: translateY(-2px);
+}
+
+/* ========== EVENT CARD ANIMATIONS ========== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optionally add hover animation for cards */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========== GLOBAL FULL-PAGE CIRCUIT BACKGROUND ========== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: 
+    linear-gradient(180deg, #f8fbff 0%, #ffffff 100%), /* base gradient */
+    url("Images/light-blue-circute-white.png");       /* faint circuit pattern */
+  background-repeat: repeat;
+  background-size: contain;
+  background-attachment: fixed; /* ✅ stays still on scroll */
+  background-position: center top;
+  background-blend-mode: lighten;
+}
+
+/* ========== SECTION BACKGROUND TRANSPARENCY ========== */
+.super-container,
+.main-container,
+.footer {
+  background: rgba(255, 255, 255, 0.85); /* allows background to show through */
+  backdrop-filter: blur(1px);
+}
+
+/* Remove solid color overrides that hide pattern */
+.main-container {
+  background: transparent !important;
+}
+
+.super-container {
+  background: transparent !important;
+}
+
+
+/*------------------------------------------------------------------------------Footer--------------------------------------------------------------------*/
+.footer {
+  position: relative;
+  width: 100%;
+  color: white;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(60px); /* Start slightly lower */
+  backdrop-filter: blur(8px); /* Glass effect */
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+/* Smooth fade and slide animation */
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Triggered when footer becomes visible via JavaScript */
+.footer.animate {
+  animation: footerFadeUp 1s ease-out forwards;
+}
+
+/* background image setup */
+.footer-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* blue overlay on top of background */
+.footer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #064c9b 0%, #023a58 100%);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* content layout */
+.footer-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 20px 20px;
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* logo + text area */
+.footer-logo-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: auto;
+}
+
+.footer-texts {
+  text-align: left;
+}
+
+.university-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.footer-separator {
+  width: 40px;
+  border-top: 2px solid white;
+  margin: 20px auto;
+}
+
+.connect-text {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #90e0ef;
+}
+
+.footer-links {
+  margin-top: 20px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  margin-top: 10px;
+}
+

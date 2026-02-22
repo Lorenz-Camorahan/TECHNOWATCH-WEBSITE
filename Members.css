@@ -1,0 +1,837 @@
+.container{
+  position: relative;
+  z-index: 1;
+}
+
+body, html {
+  margin: 0;
+}
+  
+
+
+/*========== GLOBAL FULL-PAGE CIRCUIT BACKGROUND ========== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: 
+    linear-gradient(180deg, #f8fbff 0%, #ffffffee 100%), /* base gradient */
+    url("Images/light-blue-circute-white.png");       /* faint circuit pattern */
+  background-repeat: repeat;
+  background-size: contain;
+  background-attachment: fixed; /* ✅ stays still on scroll */
+  background-position: center top;
+  background-blend-mode: lighten;
+}
+/* ========== SECTION BACKGROUND TRANSPARENCY ========== */
+.super-container,
+.main-container,
+.footer {
+  background: rgba(255, 255, 255, 0.85); /* allows background to show through */
+  backdrop-filter: blur(1px);
+}
+
+/* Remove solid color overrides that hide pattern */
+.main-container {
+  background: transparent !important;
+}
+
+.super-container {
+  background: transparent !important;
+}
+
+
+/* ---------------------------------------HEADER -------------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Layout */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 70px;
+
+  /* Style */
+  background: url("Images/Try koni b.png") no-repeat center center / cover;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Layering & Animation */
+  z-index: 1000;
+  transition: transform 0.4s ease, background 0.3s ease-in-out;
+
+}
+
+.header.hide {
+  transform: translateY(-100%);
+}
+
+.header.show {
+  transform: translateY(0);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -40px;
+  
+}
+
+.logo p{
+  color: white;
+  font-size: 1.6rem;
+  margin-top: 10px;
+  font-family: "Montserrat", sans-serif; /* Professional font */
+  font-weight:700;
+  letter-spacing: 1.8px;
+  margin-top: 10px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+}
+
+.navbar{
+  color:white;
+  font-size: larger;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin-right: -20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.navbar a:hover {
+ background: white;
+  color: #0077b6;
+  transform: scale(1.08);
+
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+
+
+
+
+
+
+
+
+/*------------------------------------------------------------------------------Main Body--------------------------------------------------------------------*/
+/* Super Container */
+.super-container {
+  width: 100%;
+  background: linear-gradient(to bottom, #2f9bd4 0%, #000000 10%, #ffffff );
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  padding-bottom: 80px;
+}
+
+
+
+
+/* Highlighted Page Title */
+.page-header {
+  position: relative;
+  color: white;
+  padding: 60px 0 80px; /* ⬅️ increased bottom padding */
+  margin-top: 0;
+  padding-top: 150px; /* extra spacing inside */
+background: linear-gradient(
+    to bottom,
+    #0c141f 0%,
+    #4a6988 50%, /* Medium Slate Blue */
+    #b0c4de 85%, /* Light Steel Blue */
+    #ffffff 100%
+  );
+  text-align: center;
+  z-index: 1;
+}
+
+
+
+.page-header h1 {
+  font-size: 60px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  margin-bottom: 80px;
+}
+
+/* ---------- Photo Header (sits ON TOP of gradient) ---------- */
+
+
+
+
+.Photo-Header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent; /* ✅ show gradient behind */
+  margin-top: -40px; /* ✅ overlap slightly to blend with gradient */
+  margin-bottom: 80px;
+  z-index: 2;
+}
+
+.Photo-Header img {
+  width: 75%;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 119, 182, 0.6);
+  border: 5px solid #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------------------ PHOTO HEADER CAROUSEL--------------------------------------------- --- */
+.carousel {
+  position: relative;
+  width: 90%;          /* slightly narrower than full width */
+  max-width: 1600px;   /* smaller max width */
+  margin: -40px auto 80px;
+  overflow: hidden;
+  border-radius: 25px;
+
+    box-shadow: 0 15px 20px rgba(7, 7, 7, 0.6);
+}
+
+/* Fix for visibility */
+.carousel-inner {
+  position: relative;
+  width: 100%;
+  height: 800px;       /* reduced from 800px to 500px */
+}
+
+/* --- Ken Burns + Blur Fade + Slide Up --- */
+.carousel-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  border-radius: 20px;
+  opacity: 0;
+  filter: blur(0px);
+  transform: scale(1.1) translateY(15px); /* slightly smaller scale */
+  z-index: 1;
+
+  transition:
+    opacity 1.5s ease-in-out,
+    transform 1.8s ease-in-out,
+    filter 1.8s ease-in-out;
+    
+  animation: kenBurns 12s ease-in-out infinite;
+}
+
+/* The only one visible */
+.carousel-inner img.active {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+  z-index: 3;
+}
+
+/* Slow cinematic zoom */
+@keyframes kenBurns {
+  0% { transform: scale(1.05) translateY(10px); }
+  50% { transform: scale(1.1) translateY(-5px); }
+  100% { transform: scale(1.05) translateY(10px); }
+}
+
+/* Buttons initially hidden */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  border: none;
+  padding: 12px 18px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 50%;
+  opacity: 0;            /* hidden by default */
+  pointer-events: none;   /* prevents clicks when hidden */
+  transition: opacity 1s ease; 
+  z-index: 10;            /* ensure buttons are above images */
+}
+
+/* Show buttons on hover */
+.carousel:hover .carousel-btn {
+  opacity: 1;
+  pointer-events: auto;   /* allow clicks when visible */
+}
+
+/* Positioning */
+.prev { left: 10px; }
+.next { right: 10px; }
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Main Container ---------- */
+.main-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column; /* ✅ Stack FACULTIES title + logo-container vertically */
+  align-items: center; /* ✅ Centers everything horizontally */
+  justify-content: center;
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* ---------- Logo Card Grid ---------- */
+/* ✅ 4 columns for large screens */
+.logo-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centers last row */
+  gap: 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.logo-card {
+  flex: 0 1 280px; /* min 280px, grow if possible */
+}
+/* ---------- RESPONSIVE GRID ADJUSTMENTS ---------- */
+
+/* 4 columns for large screens */
+@media (min-width: 1200px) {
+  .logo-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 2 columns for tablets */
+@media (max-width: 1199px) and (min-width: 700px) {
+  .logo-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 1 column for phones */
+@media (max-width: 699px) {
+  .logo-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Section Titles ---------- */
+.Title {
+  font-family: 'Lato', sans-serif;
+  color: #03045e;
+  padding: 50px 0 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center; /* ✅ Centers the text */
+  font-weight: 700;
+  font-size: 40px;
+  width: 100%; /* ✅ Ensures it spans full width */
+  margin: 0 auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Centered blue underline */
+.Title::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 3px;
+  background-color: #0077b6;
+  margin: 10px auto 0; /* ✅ Centers the underline */
+  border-radius: 2px;
+}
+
+
+.Logo-container :hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(0, 119, 182, 0.6); /* your blue glow */
+}
+
+.logo-image {
+  position: relative;  /* Needed for positioning the overlay */
+  width: calc(26.67% - 20px); /* Fixing invalid - px */
+  margin: 50px;
+  height: 600px;
+  display: block;
+}
+
+
+.logo-image img{
+  width: 100%;
+  height: 600px;
+  display: inline;
+  margin: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 1);
+  border-radius: 20px;
+   
+}
+
+.logo-card {
+  width: px;
+  margin: 30px;
+  background-color: #f9f9f9;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+
+.logo-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(0, 119, 182, 0.6); /* your blue glow */
+  transform: scale(1.15);
+}
+
+.logo-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 20px;
+}
+
+.Name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 0.5px;
+  text-align: center;
+  line-height: 1.3;
+  min-height: 2.8em;  /* keeps consistent height */
+  padding-bottom: 10px;
+  word-wrap: break-word;
+  
+}
+
+.Credentials {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #555;
+  margin-top: 5px;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+
+/* Container cleanup */
+
+.main-container {
+  background-color: #ffffff;
+  padding: 60px 20px;
+}
+
+.Officers-title{
+  font-family:'inter', sans sans-serif;
+  color: #03045e;
+}
+
+
+
+
+
+
+
+
+.Section-title {
+  font-family: 'Lato', sans-serif;
+  color: #03045e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 32px;
+  margin: 50px 0 20px;
+  position: relative;
+}
+
+/* Underline like Faculties titles */
+.Section-title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  background-color: #0077b6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Student cards smaller than faculties/officers */
+.main-container .logo-card {
+  width: auto;
+  margin: 15px;
+  height: auto;
+}
+
+.main-container .logo-card .info {
+  padding: 15px;
+}
+
+.main-container .logo-card .Name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+
+
+/* Section Titles for Students */
+.Section-title {
+  font-family: 'Lato', sans-serif;
+  color: #03045e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 32px;
+  margin: 50px 0 20px;
+  position: relative;
+}
+
+/* Underline like Faculties titles */
+.Section-title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  background-color: #0077b6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+
+
+
+
+
+/*-----------------------------------Student--------------------------------*/
+
+/* STUDENT SECTION */
+.student-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns: F09 T09 S09 */
+  gap: 30px;
+  width: 90%; /* wider so content uses space */
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 0;
+}
+
+/* STUDENTS heading fully centered above the grid */
+.student-title {
+  grid-column: 1 / -1;
+  font-size: 36px;
+  color: #03045e;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.student-title::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 3px;
+  background-color: #0077b6;
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+/* Student Box */
+.student-card {
+  position: relative;
+  background: #ffffff;
+  padding: 20px 25px 30px 25px; /* ✅ even padding */
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+  width: 100%;
+  display: block; /* ✅ avoid left empty space */
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0,119,182,0.4);
+}
+
+/* S09 - remove forced width */
+.center-card {
+  grid-column: auto;
+  width: 100%;
+  margin: 0;
+}
+
+/* Blue badge label */
+.section-badge {
+  background-color: #0077b6;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  text-transform: uppercase;
+}
+
+/* Student list styling (✅ now 2 columns) */
+.student-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ✅ Two columns */
+  gap: 6px 25px; /* spacing between rows & columns */
+}
+
+.student-list li {
+  font-size: 16px;
+  color: #03045e;
+  margin: 4px 0;
+  position: relative;
+  padding-left: 14px;
+  text-align: left;
+}
+
+.student-list li::before {
+  content: "•";
+  color: #0077b6;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+
+/* ✅ Mobile: go back to 1 column */
+@media (max-width: 768px) {
+  .student-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*------------------------------------------------------------------------------Footer--------------------------------------------------------------------*/
+.footer {
+  position: relative;
+  width: 100%;
+  color: white;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(60px); /* Start slightly lower */
+  backdrop-filter: blur(8px); /* Glass effect */
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+/* Smooth fade and slide animation */
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Triggered when footer becomes visible via JavaScript */
+.footer.animate {
+  animation: footerFadeUp 1s ease-out forwards;
+}
+
+/* background image setup */
+.footer-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* blue overlay on top of background */
+.footer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #064c9b 0%, #023a58 100%);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* content layout */
+.footer-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 20px 20px;
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* logo + text area */
+.footer-logo-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: auto;
+}
+
+.footer-texts {
+  text-align: left;
+}
+
+.university-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.footer-separator {
+  width: 40px;
+  border-top: 2px solid white;
+  margin: 20px auto;
+}
+
+.connect-text {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #90e0ef;
+}
+
+.footer-links {
+  margin-top: 20px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  margin-top: 10px;
+}

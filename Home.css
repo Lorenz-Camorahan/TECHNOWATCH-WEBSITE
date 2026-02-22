@@ -1,0 +1,876 @@
+
+.container{
+  position: relative;
+  z-index: 1;
+}
+
+body, html {
+  margin: 0;
+}
+  
+
+
+/*========== GLOBAL FULL-PAGE CIRCUIT BACKGROUND ========== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: 
+    linear-gradient(180deg, #f8fbff 0%, #ffffffee 100%), /* base gradient */
+    url("Images/light-blue-circute-white.png");       /* faint circuit pattern */
+  background-repeat: repeat;
+  background-size: contain;
+  background-attachment: fixed; /* ✅ stays still on scroll */
+  background-position: center top;
+  background-blend-mode: lighten;
+}
+/* ========== SECTION BACKGROUND TRANSPARENCY ========== */
+.super-container,
+.main-container,
+.footer {
+  background: rgba(255, 255, 255, 0.85); /* allows background to show through */
+  backdrop-filter: blur(1px);
+}
+
+/* Remove solid color overrides that hide pattern */
+.main-container {
+  background: transparent !important;
+}
+
+.super-container {
+  background: transparent !important;
+}
+
+
+/* ---------------------------------------HEADER -------------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Layout */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 70px;
+
+  /* Style */
+  background: url("Images/Try koni b.png") no-repeat center center / cover;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Layering & Animation */
+  z-index: 1000;
+  transition: transform 0.4s ease, background 0.3s ease-in-out;
+
+}
+
+.header.hide {
+  transform: translateY(-100%);
+}
+
+.header.show {
+  transform: translateY(0);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -40px;
+  
+}
+
+.logo p{
+  color: white;
+  font-size: 1.6rem;
+  margin-top: 10px;
+  font-family: "Montserrat", sans-serif; /* Professional font */
+  font-weight:700;
+  letter-spacing: 1.8px;
+  margin-top: 10px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+}
+
+.navbar{
+  color:white;
+  font-size: larger;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin-right: -20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 18px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.navbar a:hover {
+ background: white;
+  color: #0077b6;
+  transform: scale(1.08);
+
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+
+
+
+
+
+
+
+
+/*--------------------------------------------------MAIN-----------------------------------*/
+
+body {
+  background:white;
+  color: #ffffff;
+  padding: 0;
+}
+
+.home-section {
+  text-align: center;
+  margin-top: 0; /* remove top space */
+  margin-bottom: 30px;
+}
+
+.home-title {
+  font-family:fantasy;
+  font-weight: 400;
+  font-size: 2.5rem;
+  color:black;
+  margin-bottom: 50px;
+  letter-spacing: 1px;
+}
+
+/* 🎠 CAROUSEL */
+.carousel-container {
+  position: relative;
+  width: 100%;            /* Make it full width */
+  max-width: 100%;         /* Remove fixed limit */
+  margin: 0;               /* Remove side margins */
+  overflow: hidden;
+  border-radius: 0;        /* Optional: make edges square */
+  margin-top: 88px;
+  
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.carousel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel-item.active {
+  opacity: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.carousel-item img {
+  width: 100%;
+  aspect-ratio: 2.35 / 1; /* cinematic look */
+  object-fit: cover;
+  display: block;
+  border: 4px solid white;
+  border-radius: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  background-color: #000;
+}
+
+
+/* CAPTION */
+/* CAPTION (Blended full-width style) */
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+  color: #fff;
+  text-align: center;
+  backdrop-filter: blur(2px); /* softens blend */
+}
+
+.carousel-caption h2 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.carousel-caption p {
+  font-size: 1rem;
+  color: #f1f1f1;
+  margin: 0 auto;
+  max-width: 80%;
+}
+
+
+/* BUTTONS */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;           /* ❌ remove background */
+  border: none;               /* ❌ remove border */
+  color: white;               /* arrow color */
+  font-size: 3rem;            /* make arrows larger */
+  cursor: pointer;
+  padding: 0 15px;            /* small clickable area */
+  transition: color 0.3s ease;
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  color: #90e0ef;             /* hover color */
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .carousel-caption {
+    width: 90%;
+    font-size: 0.9rem;
+  }
+
+  .carousel-item img {
+    height: 350px;
+  }
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+}
+
+.updates-section {
+  padding: 60px 8%;
+  background-color: #0077b6;
+  text-align: center;
+}
+
+.updates-title {
+  font-size: 2rem;
+  font-family: "Poppins", sans-serif;
+  color: #03045e;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.updates-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.updates-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.updates-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.updates-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.updates-content {
+  padding: 20px;
+  text-align: left;
+}
+
+.updates-date {
+  display: block;
+  font-size: 0.9rem;
+  color: #0077b6;
+  margin-bottom: 8px;
+}
+
+.updates-content h3 {
+  font-size: 1.2rem;
+  color: #03045e;
+  margin-bottom: 10px;
+}
+
+.updates-content p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* BUTTON STYLE */
+.updates-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background: #0077b6;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.updates-btn:hover {
+  background: #00b4d8;
+  transform: scale(1.05);
+}
+
+/* Team Section */
+.team-section {
+  text-align: center;
+  padding: 60px 0;
+  background: #001f3f;
+  color: white;
+}
+
+.team-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.team-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+/* Swiper Container */
+.teamSwiper {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Each Slide */
+.team-slide {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+
+.team-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.team-slide:hover .team-image {
+  transform: scale(1.05);
+}
+
+/* Caption Overlay */
+.team-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.7) 100%);
+  color: white;
+  padding: 20px;
+  text-align: left;
+}
+
+.team-caption h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.team-caption p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Pagination Dots */
+.swiper-pagination-bullet {
+  background: white !important;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  background: #00bcd4 !important;
+  opacity: 1;
+}
+
+/* Pagination Dots */
+/* make sure pagination can receive clicks and is visible above overlays */
+.team-section .swiper-pagination {
+  position: relative;
+  z-index: 50;            /* ensure it's above overlays */
+  pointer-events: auto;   /* allow clicks */
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* larger, easier-to-click bullets */
+.team-section .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  opacity: 1;
+  transition: transform .22s ease, background .22s ease;
+  cursor: pointer;
+}
+
+.team-section .swiper-pagination-bullet-active {
+  background: #00bcd4;
+  transform: scale(1.25);
+}
+/* TEAM SECTION */
+.team-section {
+  text-align: center;
+  padding: 60px 0;
+  background: #001f3f;
+  color: white;
+
+}
+
+.team-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.team-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+/* Swiper Container */
+.teamSwiper {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Slide wrapper */
+.team-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.team-slide-inner {
+  width: 100%;
+  max-width: 1000px;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Image styling */
+.team-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.team-slide-inner:hover .team-image {
+  transform: scale(1.05);
+}
+
+/* Caption */
+.team-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  padding: 20px;
+  text-align: left;
+}
+
+.team-caption h3 {
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+
+.team-caption p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Pagination Dots */
+.team-section .swiper-pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.team-section .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  opacity: 1;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.team-section .swiper-pagination-bullet-active {
+  background: #00bcd4;
+  transform: scale(1.2);
+}
+
+
+
+
+
+
+
+
+
+
+/*-----------------------------------Student--------------------------------*/
+
+/* STUDENT SECTION */
+.student-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns: F09 T09 S09 */
+  gap: 30px;
+  width: 90%; /* wider so content uses space */
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 0;
+}
+
+/* STUDENTS heading fully centered above the grid */
+.student-title {
+  grid-column: 1 / -1;
+  font-size: 36px;
+  color: #03045e;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.student-title::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 3px;
+  background-color: #0077b6;
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+/* Student Box */
+.student-card {
+  position: relative;
+  background: #ffffff;
+  padding: 20px 25px 30px 25px; /* ✅ even padding */
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+  width: 100%;
+  display: block; /* ✅ avoid left empty space */
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0,119,182,0.4);
+}
+
+/* S09 - remove forced width */
+.center-card {
+  grid-column: auto;
+  width: 100%;
+  margin: 0;
+}
+
+/* Blue badge label */
+.section-badge {
+  background-color: #0077b6;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  text-transform: uppercase;
+}
+
+/* Student list styling (✅ now 2 columns) */
+.student-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ✅ Two columns */
+  gap: 6px 25px; /* spacing between rows & columns */
+}
+
+.student-list li {
+  font-size: 16px;
+  color: #03045e;
+  margin: 4px 0;
+  position: relative;
+  padding-left: 14px;
+  text-align: left;
+}
+
+.student-list li::before {
+  content: "•";
+  color: #0077b6;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+
+/* ✅ Mobile: go back to 1 column */
+@media (max-width: 768px) {
+  .student-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*------------------------------------------------------------------------------Footer--------------------------------------------------------------------*/
+.footer {
+  position: relative;
+  width: 100%;
+  color: white;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(60px); /* Start slightly lower */
+  backdrop-filter: blur(8px); /* Glass effect */
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+/* Smooth fade and slide animation */
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Triggered when footer becomes visible via JavaScript */
+.footer.animate {
+  animation: footerFadeUp 1s ease-out forwards;
+}
+
+/* background image setup */
+.footer-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* blue overlay on top of background */
+.footer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #064c9b 0%, #023a58 100%);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* content layout */
+.footer-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 20px 20px;
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* logo + text area */
+.footer-logo-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: auto;
+}
+
+.footer-texts {
+  text-align: left;
+}
+
+.university-name {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.footer-separator {
+  width: 40px;
+  border-top: 2px solid white;
+  margin: 20px auto;
+}
+
+.connect-text {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #90e0ef;
+}
+
+.footer-links {
+  margin-top: 20px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

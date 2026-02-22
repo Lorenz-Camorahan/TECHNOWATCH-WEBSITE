@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Merchs.css">
+  <script src="Merchs.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+  integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>TECHNOWATCH</title>
+</head>
+
+<body>
+<!--------------------------------------------------------------------------------------------Header---------------------------------------------------------------------------------------->
+  <div class="container">
+  <header class="header">
+  <!-- Logo Section -->
+  <div class="logo">
+    <img src="Images/white_logo_transparent.png" alt="TechnoWatch Logo">
+    <p>TECHNOWATCH</p>
+  
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="Members.html">Members</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Merchs.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+    <section class="merch-banner">
+      <div class="banner-content">
+        <h2>TECHNOWATCH: NEW MERCH AVAILABLE!</h2>
+        <p>Show your club pride with our official gear!</p>
+        <a href="#" class="shop-button">SHOP THE COLLECTION NOW</a>
+      </div>
+    </section>
+
+    <section class="search-filter-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="shirt">Shirts</option>
+        <option value="polo">Polos</option>
+        <option value="pin">Pins</option>
+      </select>
+      <select id="sortBy">
+        <option value="default">Sort By</option>
+        <option value="az">Name A–Z</option>
+        <option value="za">Name Z–A</option>
+        <option value="low">Price Low–High</option>
+        <option value="high">Price High–Low</option>
+      </select>
+    </section>
+
+    <main class="product-container">
+      <h2 class="section-title">
+        FEATURED PRODUCTS
+        <i class="fa-solid fa-star"></i>
+      </h2>
+
+      <div class="product-grid">
+    <div class="product-card" data-category="polo">
+        <div class="product-image-box">
+            <img src="Images/Polo merch 1.png" alt="CET Polo Design 1">
+        </div>
+        <h3>CET Dep Shirt - Design 1</h3>
+        <p class="product-price">₱450.00</p>
+        <button class="add-to-cart-btn">BUY</button>
+    </div>
+
+    <div class="product-card" data-category="polo">
+        <div class="product-image-box">
+            <img src="Images/example 1.jpg" alt="CET Polo Design 2">
+        </div>
+        <h3>CET Polo - Design 2</h3>
+        <p class="product-price">₱450.00</p>
+        <button class="add-to-cart-btn">BUY</button>
+    </div>
+
+    <div class="product-card" data-category="pin">
+        <div class="product-image-box">
+            <img src="Images/example 1.jpg" alt="CET Tech Pin">
+        </div>
+        <h3>CET Tech Pin</h3>
+        <p class="product-price">₱30.00</p>
+        <button class="add-to-cart-btn blue-btn">BUY</button>
+    </div>
+
+    <div class="product-card" data-category="shirt">
+        <div class="product-image-box">
+            <img src="Images/example 1.jpg" alt="CET Logo Shirt">
+        </div>
+        <h3>CET Logo</h3>
+        <p class="product-price">₱30.00</p>
+        <button class="add-to-cart-btn">BUY</button>
+    </div>
+</div>
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--------------------------------------------------------------------------------------------Footer---------------------------------------------------------------------------------------->
+
+ <div class="footer">
+  <img src="Images/Footer background.jpg" alt="Footer" class="footer-bg-image" />
+  <div class="footer-overlay"></div>
+
+  <div class="footer-content">
+    <div class="footer-logo-text">
+      <img src="Images/white_logo_transparent.png" alt="TUP Logo" class="footer-logo" />
+      <div class="footer-texts">
+        <p class="university-name">TechnoWatch</p>
+        <p class="tagline">Innovate. Code. Connect.</p>
+      </div>
+    </div>
+
+    <hr class="footer-separator" />
+
+    <p class="connect-text">Connect with us</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=61581857346226"target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Contact us</a> |
+      <a href="#">About us</a> |
+      <a href="#">Events Calendar</a> |
+      <a href="#">Our Team</a> |
+      <a href="#">Privacy</a> |
+      <a href="#">Terms</a> |
+      <a href="#">Past Projects</a> |
+    </div>
+
+    <p class="footer-copy">© 2025 TechnoWatch Club. All Rights Reserved. | 
+  A Recognized Student Organization of Technological University of the Philippines Visayas | Negros Occidental PH</p>
+  </div>
+</div>
+
+
+
+<!--------------------------------------------------------------------------- CART ---------------------------------------------------------------------------------------------->
+
+<!-- Floating Cart Button -->
+<div class="floating-cart-btn">
+    <i class="fa-solid fa-cart-shopping"></i>
+</div>
+
+<!-- Cart Panel -->
+<div class="cart-panel">
+    <h3>Your Cart</h3>
+    <div class="cart-items"></div>
+    <p class="cart-total">Total: ₱0</p>
+    <button class="checkout-btn">Checkout</button>
+</div>
+
+<!-- Overlay -->
+<div class="cart-overlay"></div>
+
+
+
+<!-- Add to Cart Modal -->
+<div class="cart-modal-overlay"></div>
+<div class="cart-modal">
+  <h3>Add to Cart</h3>
+  <p id="modal-product-name"></p>
+  <label>
+    Quantity:
+    <input type="number" id="modal-quantity" min="1" value="1">
+  </label>
+  <label>
+    Your Name:
+    <input type="text" id="modal-customer-name" placeholder="Enter your name">
+  </label>
+
+  <label id="modal-size-label" style="display:none;">
+  Size:
+  <select id="modal-size">
+    <option value="">Select size</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+
+<div id="modal-size-image" style="margin-top:10px; text-align:center;">
+
+  <img src="Images/Size Reference Chart.jpg" alt="Size chart" id="size-chart-img" style="max-width:100%; display:none;">
+</div>
+
+
+
+
+</label>
+
+  <div class="modal-buttons">
+    <button id="modal-cancel">Cancel</button>
+    <button id="modal-add">Add to Cart</button>
+  </div>
+</div>
+
+
+
+
+</body>
+
+<!-- Lightbox for size chart -->
+<div id="lightbox-overlay">
+  <img id="lightbox-img" src="" alt="Enlarged Image">
+</div>
